@@ -1,0 +1,37 @@
+{
+  "commandName": "purchase",
+  "states": [
+    {
+      "name": "AMOUNT_ENTRY",
+      "function": "enterAmount",
+      "nextState": "CARD_ENTRY",
+      "errorState": "FAILED"
+    },
+    {
+      "name": "CARD_ENTRY",
+      "function": "readCard",
+      "nextState": "AUTHORIZATION",
+      "errorState": "FAILED"
+    },
+    {
+      "name": "AUTHORIZATION",
+      "function": "authorizePayment",
+      "nextState": "COMPLETED",
+      "errorState": "DECLINED"
+    },
+    {
+      "name": "COMPLETED",
+      "function": "complete"
+    },
+    {
+      "name": "DECLINED",
+      "function": "decline"
+    },
+    {
+      "name": "FAILED",
+      "function": "fail"
+    }
+  ]
+}
+
+
